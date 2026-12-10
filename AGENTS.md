@@ -1,0 +1,39 @@
+# Comparison Bar Chart: notes for whoever edits this visual next
+
+- **Editable:**
+  - `src/visual.ts`: DOM, events, drawing.
+  - `src/model.ts`: data → rows.
+  - `src/rules.ts`: pill rules, geometry, formats.
+  - `src/icons.ts`: icon shapes, custom SVG parser.
+  - `src/settings.ts`: format pane.
+  - `capabilities.json`, `style/visual.less`.
+- **Locked:**
+  - `pbiviz.json` guid: `cbarchartCAE4324EE12`. Keep it short: it appears twice in one report file path, and Desktop fails at 260 characters.
+  - `tsconfig.json`.
+  - `node_modules`.
+- **Version:** bump `version` (both places) in `pbiviz.json` on every package, or Desktop serves a cached old copy.
+- **Format pane:**
+  - Every slice in `settings.ts` needs the same property under the same object name in `capabilities.json`.
+  - After adding a setting, run `python -I tools/gen_capabilities.py` to regenerate the capabilities objects.
+- **Data:** matrix data view.
+  - `valueSources[i].roles` tells which field is a bar (`values`), `target`, `pillText`, `labelText` or `tooltips`.
+  - Parent rows carry subtotals (rowSubtotals on); subtotal nodes are skipped.
+  - `node.isCollapsed` true / false marks expandable rows. Lower levels arrive only after `selectionManager.toggleExpandCollapse(id)`.
+  - `showContextMenu(id, pos, "category")` must get the role, or Power BI drops Expand / Collapse from the menu.
+- **fx colours:**
+  - Declared with `instanceKind: ConstantOrRule` + `dataViewWildcard` (`InstancesAndTotals`).
+  - Per-row values are in `node.objects`; read them through `Visual.fx()` (ignored in high contrast).
+- **Security:**
+  - No `innerHTML` (lint blocks it).
+  - Custom icons go through `parseCustomIcon` only: path data + `viewBox`, nothing else.
+- **Business rules:** see the README. `test/unit/rules.test.js` holds parity tests against v1.0.2.0; keep them green.
+- **Check before packaging:**
+  - `npx tsc --noEmit -p tsconfig.json`
+  - `npx eslint .`
+  - `npm test`
+  - then `npx pbiviz package`
+  - then the harness (`test/harness`, 66 checks).
+- **Levels:**
+  - Whole-level expand = `toggleExpandCollapse(id, true)`.
+  - The `+` / `−` keys step through `nextLevelStep()` (`model.ts`): top-down to expand, bottom-up to collapse, one step per data update.
+  - The user did not want an in-visual level bar; Power BI's header drill icons cover it.

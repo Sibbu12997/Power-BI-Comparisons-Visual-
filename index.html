@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Comparison Bar Chart - test harness</title>
+<link rel="stylesheet" href="../../visual/.tmp/drop/visual.css">
+<style>
+  body { font-family: Segoe UI, sans-serif; margin: 12px; background: #F4F7FB; }
+  .grid { display: grid; grid-template-columns: repeat(2, 620px); gap: 14px; }
+  .card { background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 8px 10px; }
+  .card h3 { margin: 2px 0 6px; font-size: 11px; color: #42505F; font-weight: 600; }
+  .host { width: 600px; height: 230px; position: relative; }
+  #log { font: 11px Consolas, monospace; white-space: pre; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<div id="log"></div>
+<script>window.powerbi = {};</script>
+<script src="../../visual/.tmp/drop/visual.js"></script>
+<script src="harness.js"></script>
+</body>
+</html>

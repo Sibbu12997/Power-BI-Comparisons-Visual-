@@ -1,0 +1,128 @@
+// Comparison Bar Chart. Icon look comes from CSS variables set per update (see applyStyleVars in visual.ts).
+.cbc {
+    font-family: "Segoe UI", wf_segoe-ui_normal, helvetica, arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.cbc-head {
+    flex: none;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-sizing: border-box;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.cbc-scroll {
+    flex: 1 1 auto;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    outline: none;
+}
+.cbc-spacer { width: 1px; }
+.cbc-body { position: absolute; top: 0; left: 0; right: 0; will-change: transform; }
+.cbc-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    outline: none;
+    border-bottom: 1px solid var(--row-sep, transparent);
+    transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+.cbc-row.is-open { background: var(--accent-1, rgba(31, 90, 166, 0.035)); }            // an open parent reads as the head of its group
+.cbc-row.is-header .cbc-label { letter-spacing: 0.01em; }
+.cbc-row:hover { background: var(--row-hover, #F4F7FB); border-radius: 6px; }
+.cbc-row.is-selected::before {                                          // selected row: brand accent bar
+    content: "";
+    position: absolute;
+    left: 0; top: 4px; bottom: 4px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--row-accent, #1F5AA6);
+}
+.cbc-row.is-selected { background: var(--accent-2, rgba(31, 90, 166, 0.06)); }
+.cbc-row:focus-visible { box-shadow: inset 0 0 0 2px var(--row-accent, #1F5AA6); border-radius: 6px; }
+.cbc-name {
+    flex: none;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.cbc-label { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.cbc-val { flex: none; text-align: right; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.cbc-pill {
+    display: block;
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 0 6px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+}
+.cbc-empty { padding: 16px; color: #6B7785; font-size: 9pt; text-align: center; }
+
+// expand / collapse icon slot
+.cbc-ico {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: var(--ico-justify, center);
+    box-sizing: border-box;
+    margin-right: var(--ico-gap, 4px);
+    padding: var(--ico-pad, 2px);
+    border: var(--ico-border-w, 0) solid var(--ico-border-c, transparent);
+    border-radius: var(--ico-radius, 12px);
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.cbc-ico.at-right { margin-right: 0; margin-left: var(--ico-gap, 4px); }
+.cbc-ico::after { content: ""; position: absolute; inset: -6px; }      // larger click target than the drawn icon
+.cbc-ico svg {
+    width: var(--ico-size, 12px);
+    height: var(--ico-size, 12px);
+    flex: none;
+    overflow: visible;
+    transform: var(--ico-shift, translate(0, 0));
+    transition: transform 0.16s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.cbc-ico.rot.is-expanded svg { transform: var(--ico-shift, translate(0, 0)) rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .cbc-ico svg, .cbc-row { transition: none; } }
+.cbc-ico svg.paint-stroke path { fill: none; stroke: currentColor; stroke-width: var(--ico-stroke, 1.75); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cbc-ico svg.paint-fill path { fill: currentColor; stroke: none; }
+.cbc-ico.is-collapsed { color: var(--ico-ex-color); background-color: var(--ico-ex-bg); }
+.cbc-ico.is-expanded { color: var(--ico-co-color); background-color: var(--ico-co-bg); }
+.cbc-ico.is-collapsed:hover, .cbc-ico.is-expanded:hover {
+    color: var(--ico-h-color);
+    background-color: var(--ico-h-bg);
+    border-color: var(--ico-h-border);
+}
+.cbc-ico.is-leaf { visibility: hidden; cursor: default; }
+.cbc-ico.is-pending { opacity: 0.55; }
+
+// level guide lines (one per ancestor level)
+.cbc-rail { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--row-guide, #DDE3EA); pointer-events: none; }
+
+
+// name above the bar (Rows > Layout)
+.cbc-row.is-stacked { flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; }
+.cbc-line { display: flex; align-items: center; min-width: 0; }
+.cbc-row.is-stacked .cbc-val { width: auto; }
+
+// grow-in effect: bars scale in from the left, row after row (Bars > Animate bars on load)
+@keyframes cbc-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cbc-row.anim rect.cbc-fill {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: cbc-grow var(--anim-ms, 600ms) cubic-bezier(0.2, 0.7, 0.3, 1) var(--anim-delay, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) { .cbc-row.anim rect.cbc-fill { animation: none; } }

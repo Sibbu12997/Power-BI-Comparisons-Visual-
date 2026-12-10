@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <!-- Comparison Bar Chart icon (source of icon.png, 20 x 20): expand chevron + three rounded bars over lighter comparison bars -->
+  <path d="M1 1.5 L3 3 L1 4.5" fill="none" stroke="#42505F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#1F5AA6"><rect x="5" y="1" width="14" height="3" rx="1.5"/><rect x="5" y="7" width="11" height="3" rx="1.5"/><rect x="5" y="13" width="7" height="3" rx="1.5"/></g>
+  <g fill="#A0B1C7"><rect x="5" y="5" width="9" height="2" rx="1"/><rect x="5" y="11" width="7" height="2" rx="1"/><rect x="5" y="17" width="4" height="2" rx="1"/></g>
+</svg>

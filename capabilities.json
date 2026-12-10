@@ -1,0 +1,1113 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Category",
+      "name": "category",
+      "kind": "Grouping",
+      "description": "1 to 3 levels, e.g. Area > Sub Area > Route. Rows expand / collapse like the Matrix."
+    },
+    {
+      "displayName": "Values (one bar each)",
+      "name": "values",
+      "kind": "Measure",
+      "description": "First = main bar (e.g. Sales); next = comparison bars (e.g. same period last year). In Target mode bar 2 is the target when no Target field is used."
+    },
+    {
+      "displayName": "Target (optional)",
+      "name": "target",
+      "kind": "Measure",
+      "description": "Target per bar, in the same order as Values. Draws a marker / track and feeds the achievement %."
+    },
+    {
+      "displayName": "Pill text (optional)",
+      "name": "pillText",
+      "kind": "Measure",
+      "description": "A text measure that replaces the built-in % pill text"
+    },
+    {
+      "displayName": "Label text (optional)",
+      "name": "labelText",
+      "kind": "Measure",
+      "description": "A text measure that replaces the value label"
+    },
+    {
+      "displayName": "Tooltips",
+      "name": "tooltips",
+      "kind": "Measure"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "category": {
+            "max": 3
+          },
+          "values": {
+            "max": 4
+          },
+          "pillText": {
+            "max": 1
+          },
+          "labelText": {
+            "max": 1
+          },
+          "target": {
+            "max": 4
+          }
+        }
+      ],
+      "matrix": {
+        "rows": {
+          "select": [
+            {
+              "for": {
+                "in": "category"
+              }
+            }
+          ],
+          "dataReductionAlgorithm": {
+            "window": {
+              "count": 30000
+            }
+          }
+        },
+        "values": {
+          "select": [
+            {
+              "for": {
+                "in": "values"
+              }
+            },
+            {
+              "for": {
+                "in": "target"
+              }
+            },
+            {
+              "for": {
+                "in": "pillText"
+              }
+            },
+            {
+              "for": {
+                "in": "labelText"
+              }
+            },
+            {
+              "for": {
+                "in": "tooltips"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "drilldown": {
+    "roles": [
+      "category"
+    ]
+  },
+  "expandCollapse": {
+    "roles": [
+      "category"
+    ],
+    "addDataViewFlags": {
+      "defaultValue": true
+    }
+  },
+  "subtotals": {
+    "matrix": {
+      "rowSubtotals": {
+        "propertyIdentifier": {
+          "objectName": "subTotals",
+          "propertyName": "rowSubtotals"
+        },
+        "defaultValue": true
+      },
+      "rowSubtotalsPerLevel": {
+        "propertyIdentifier": {
+          "objectName": "subTotals",
+          "propertyName": "perRowLevel"
+        },
+        "defaultValue": false
+      },
+      "columnSubtotals": {
+        "propertyIdentifier": {
+          "objectName": "subTotals",
+          "propertyName": "columnSubtotals"
+        },
+        "defaultValue": false
+      },
+      "columnSubtotalsPerLevel": {
+        "propertyIdentifier": {
+          "objectName": "subTotals",
+          "propertyName": "perColumnLevel"
+        },
+        "defaultValue": false
+      },
+      "levelSubtotalEnabled": {
+        "propertyIdentifier": {
+          "objectName": "subTotals",
+          "propertyName": "levelSubtotalEnabled"
+        },
+        "defaultValue": true
+      },
+      "rowSubtotalsType": {
+        "propertyIdentifier": {
+          "objectName": "subTotals",
+          "propertyName": "rowSubtotalsType"
+        },
+        "defaultValue": "Top"
+      }
+    }
+  },
+  "sorting": {
+    "default": {}
+  },
+  "supportsKeyboardFocus": true,
+  "supportsMultiVisualSelection": true,
+  "privileges": [],
+  "objects": {
+    "subTotals": {
+      "properties": {
+        "rowSubtotals": {
+          "type": {
+            "bool": true
+          }
+        },
+        "perRowLevel": {
+          "type": {
+            "bool": true
+          }
+        },
+        "columnSubtotals": {
+          "type": {
+            "bool": true
+          }
+        },
+        "perColumnLevel": {
+          "type": {
+            "bool": true
+          }
+        },
+        "levelSubtotalEnabled": {
+          "type": {
+            "bool": true
+          }
+        },
+        "rowSubtotalsType": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "Top",
+                "displayName": "Top"
+              },
+              {
+                "value": "Bottom",
+                "displayName": "Bottom"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "layout": {
+      "properties": {
+        "mode": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "compare",
+                "displayName": "Compare (bar over comparison)"
+              },
+              {
+                "value": "target",
+                "displayName": "Target (progress to target)"
+              },
+              {
+                "value": "single",
+                "displayName": "Single bar"
+              }
+            ]
+          }
+        },
+        "pillBasis": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Auto (Compare: vs bar 2, Target: % of target)"
+              },
+              {
+                "value": "target",
+                "displayName": "% of target when a target exists"
+              }
+            ]
+          }
+        },
+        "lowerIsBetter": {
+          "type": {
+            "bool": true
+          }
+        },
+        "amberAt": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "sortByValue": {
+          "type": {
+            "bool": true
+          }
+        },
+        "topN": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "bars": {
+      "properties": {
+        "accentColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "mainColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "compareColor1": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "compareColor2": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "compareColor3": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "barHeight": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "compareHeightPct": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "barGap": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "lengthPct": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "scaleTo": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "max",
+                "displayName": "Largest bar = full track"
+              },
+              {
+                "value": "total",
+                "displayName": "100% of total = full track"
+              }
+            ]
+          }
+        },
+        "radius": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "rankFade": {
+          "type": {
+            "bool": true
+          }
+        },
+        "animate": {
+          "type": {
+            "bool": true
+          }
+        },
+        "animMs": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "trackShow": {
+          "type": {
+            "bool": true
+          }
+        },
+        "trackColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "target": {
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "scale": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "shared",
+                "displayName": "Shared axis (target as marker)"
+              },
+              {
+                "value": "target",
+                "displayName": "Fill relative to target"
+              }
+            ]
+          }
+        },
+        "position": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "trackShow": {
+          "type": {
+            "bool": true
+          }
+        },
+        "trackColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "markerColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "markerWidth": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "markerExtend": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "statusColors": {
+          "type": {
+            "bool": true
+          }
+        },
+        "goodColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "badColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "labels": {
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "content": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "value",
+                "displayName": "Value"
+              },
+              {
+                "value": "percent",
+                "displayName": "% of total"
+              },
+              {
+                "value": "both",
+                "displayName": "Value and % of total"
+              }
+            ]
+          }
+        },
+        "showCompare": {
+          "type": {
+            "bool": true
+          }
+        },
+        "units": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Auto (k / M)"
+              },
+              {
+                "value": "none",
+                "displayName": "None (full number)"
+              },
+              {
+                "value": "k",
+                "displayName": "Thousands (k)"
+              },
+              {
+                "value": "m",
+                "displayName": "Millions (M)"
+              }
+            ]
+          }
+        },
+        "decimals": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "fontSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "bold": {
+          "type": {
+            "bool": true
+          }
+        },
+        "color": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "pill": {
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "height": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "fontSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "goodFill": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "goodText": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "badFill": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "badText": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "amberFill": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "amberText": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "newFill": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "newText": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "neutralFill": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "neutralText": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "fillOverride": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "textOverride": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "rows": {
+      "properties": {
+        "layout": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "inline",
+                "displayName": "Name beside the bar"
+              },
+              {
+                "value": "stacked",
+                "displayName": "Name above the bar"
+              }
+            ]
+          }
+        },
+        "rowHeight": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "fontSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "nameColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "childColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "parentBold": {
+          "type": {
+            "bool": true
+          }
+        },
+        "openAsHeader": {
+          "type": {
+            "bool": true
+          }
+        },
+        "separator": {
+          "type": {
+            "bool": true
+          }
+        },
+        "separatorColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "hoverColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "selectColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "guides": {
+          "type": {
+            "bool": true
+          }
+        },
+        "guideColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "nameWidthPct": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "indent": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "dimOthers": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "expand": {
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "position": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Before the name (Matrix)"
+              },
+              {
+                "value": "right",
+                "displayName": "After the name"
+              }
+            ]
+          }
+        },
+        "size": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "padding": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "gap": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        },
+        "offsetX": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "offsetY": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "strokeWidth": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "reserveSpace": {
+          "type": {
+            "bool": true
+          }
+        },
+        "expandShape": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "chevronRight",
+                "displayName": "Chevron arrow"
+              },
+              {
+                "value": "caretRight",
+                "displayName": "Caret (solid arrow)"
+              },
+              {
+                "value": "arrowRight",
+                "displayName": "Arrow"
+              },
+              {
+                "value": "plusBox",
+                "displayName": "Plus in box (Matrix)"
+              },
+              {
+                "value": "plus",
+                "displayName": "Plus"
+              },
+              {
+                "value": "plusCircle",
+                "displayName": "Plus in circle"
+              },
+              {
+                "value": "custom",
+                "displayName": "Custom SVG"
+              }
+            ]
+          }
+        },
+        "expandCustom": {
+          "type": {
+            "text": true
+          }
+        },
+        "expandColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "expandBg": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "collapseShape": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "chevronDown",
+                "displayName": "Chevron arrow"
+              },
+              {
+                "value": "caretDown",
+                "displayName": "Caret (solid arrow)"
+              },
+              {
+                "value": "arrowDown",
+                "displayName": "Arrow"
+              },
+              {
+                "value": "minusBox",
+                "displayName": "Minus in box (Matrix)"
+              },
+              {
+                "value": "minus",
+                "displayName": "Minus"
+              },
+              {
+                "value": "minusCircle",
+                "displayName": "Minus in circle"
+              },
+              {
+                "value": "custom",
+                "displayName": "Custom SVG"
+              }
+            ]
+          }
+        },
+        "collapseCustom": {
+          "type": {
+            "text": true
+          }
+        },
+        "collapseColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "collapseBg": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "borderShow": {
+          "type": {
+            "bool": true
+          }
+        },
+        "borderColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "borderWidth": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "borderRadius": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "hoverColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "hoverBg": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "hoverBorder": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "header": {
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "nameCaption": {
+          "type": {
+            "text": true
+          }
+        },
+        "barsCaption": {
+          "type": {
+            "text": true
+          }
+        },
+        "valueCaption": {
+          "type": {
+            "text": true
+          }
+        },
+        "pillCaption": {
+          "type": {
+            "text": true
+          }
+        },
+        "fontSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "color": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "background": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "legend": {
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    }
+  },
+  "tooltips": {
+    "supportedTypes": {
+      "default": true,
+      "canvas": true
+    },
+    "roles": [
+      "tooltips"
+    ]
+  }
+}

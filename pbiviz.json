@@ -1,0 +1,26 @@
+{
+  "visual": {
+    "name": "comparisonbarchart",
+    "displayName": "Comparison Bar Chart",
+    "guid": "cbarchartCAE4324EE12",
+    "visualClassName": "Visual",
+    "version": "2.6.1.0",
+    "description": "Hierarchical comparison bar chart: rounded bars per category (actual over comparison, or progress to target), optional target markers, value labels and status pill, Matrix-style expand / collapse with fully formattable icons, cross-filter, drill through, tooltips and Export data.",
+    "supportUrl": "https://example.com",
+    "gitHubUrl": ""
+  },
+  "apiVersion": "5.11.0",
+  "author": {
+    "name": "Shubham Patil",
+    "email": "s.patil@mirnah.com"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": null,
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": [],
+  "version": "2.6.1.0"
+}
